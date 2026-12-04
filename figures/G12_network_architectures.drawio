@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="g12" name="G12 Architectures">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1180" pageHeight="490">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="G12 · Neural network architectures" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#17243A;fontSize=33;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="10" width="1090" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="a-panel" value="" style="rounded=1;arcSize=10;fillColor=#FFFFFF;shadow=0;html=1;fillColor=#F7F0FA;strokeColor=#6A1B9A;" vertex="1" parent="1">
+          <mxGeometry x="28" y="86" width="1100" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="a-label" value="&lt;b&gt;Network A&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px'&gt;65 trainable&lt;br&gt;parameters&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#17243A;fontSize=20;fontColor=#6A1B9A;" vertex="1" parent="1">
+          <mxGeometry x="49" y="118" width="135" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="a-input" value="&lt;b&gt;Input&lt;/b&gt;&lt;br&gt;6 ability scores" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#6A1B9A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="193" y="122" width="151" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="a-hidden1" value="&lt;b&gt;Hidden&lt;/b&gt;&lt;br&gt;8 neurons · ReLU" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#6A1B9A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="477" y="122" width="134" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="a-output" value="&lt;b&gt;Output&lt;/b&gt;&lt;br&gt;1 neuron · sigmoid&lt;br&gt;P(Villain)" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#6A1B9A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="734" y="122" width="153" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="a-rule" value="&lt;b&gt;Decision threshold&lt;/b&gt;&lt;br&gt;&lt;span style='color:#D62839'&gt;≥ 0.5 · Villain (1)&lt;/span&gt;&lt;br&gt;&lt;span style='color:#1F5FBF'&gt;&amp;lt; 0.5 · Hero (0)&lt;/span&gt;" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#6A1B9A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="927" y="122" width="177" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="a-input-a-hidden1" style="strokeColor=#6A1B9A;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-input" target="a-hidden1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-hidden1-a-output" style="strokeColor=#6A1B9A;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-hidden1" target="a-output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-output-a-rule" style="strokeColor=#6A1B9A;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-output" target="a-rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-panel" value="" style="rounded=1;arcSize=10;fillColor=#FFFFFF;shadow=0;html=1;fillColor=#EDF8F8;strokeColor=#00838F;" vertex="1" parent="1">
+          <mxGeometry x="28" y="252" width="1100" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="b-label" value="&lt;b&gt;Network B&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px'&gt;257 trainable&lt;br&gt;parameters&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#17243A;fontSize=20;fontColor=#00838F;" vertex="1" parent="1">
+          <mxGeometry x="49" y="284" width="135" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="b-input" value="&lt;b&gt;Input&lt;/b&gt;&lt;br&gt;6 ability scores" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#00838F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="193" y="288" width="151" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="b-hidden1" value="&lt;b&gt;Hidden 1&lt;/b&gt;&lt;br&gt;16 neurons · ReLU" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#00838F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="385" y="288" width="134" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="b-hidden2" value="&lt;b&gt;Hidden 2&lt;/b&gt;&lt;br&gt;8 neurons · ReLU" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#00838F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="552" y="288" width="134" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="b-output" value="&lt;b&gt;Output&lt;/b&gt;&lt;br&gt;1 neuron · sigmoid&lt;br&gt;P(Villain)" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#00838F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="734" y="288" width="153" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="b-rule" value="&lt;b&gt;Decision threshold&lt;/b&gt;&lt;br&gt;&lt;span style='color:#D62839'&gt;≥ 0.5 · Villain (1)&lt;/span&gt;&lt;br&gt;&lt;span style='color:#1F5FBF'&gt;&amp;lt; 0.5 · Hero (0)&lt;/span&gt;" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#17243A;fontSize=15;spacing=5;fillColor=#FFFFFF;strokeColor=#00838F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="927" y="288" width="177" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="b-input-b-hidden1" style="strokeColor=#00838F;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b-input" target="b-hidden1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-hidden1-b-hidden2" style="strokeColor=#00838F;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b-hidden1" target="b-hidden2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-hidden2-b-output" style="strokeColor=#00838F;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b-hidden2" target="b-output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-output-b-rule" style="strokeColor=#00838F;strokeWidth=2;endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b-output" target="b-rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="features" value="&lt;b&gt;Input order&lt;/b&gt; · Intelligence, Strength, Speed, Durability, Power, Combat" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#17243A;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="30" y="410" width="1090" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
