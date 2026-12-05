@@ -1,6 +1,6 @@
 # Member 3014 handover
 
-Huzaima (24I-3014) completed Task 3 in [3014_neural_networks.ipynb](3014_neural_networks.ipynb). The executed notebook contains G12–G15, T9–T10 and Q9, Q10 and Q12. Q11, T11 and G16 await Hamza's verified Task 1 exports. The comparison cells and synthetic ranking checks are in the notebook. Codex assisted with implementation, execution and verification.
+Huzaima (24I-3014) completed Task 3 in [3014_neural_networks.ipynb](3014_neural_networks.ipynb). The executed notebook contains G12–G16, T9–T11 and Q9–Q12. The final comparison uses Hamza's verified Task 1 exports and the saved Task 3 scores. Codex assisted with implementation, execution and verification.
 
 ## Repository and data
 
@@ -58,20 +58,42 @@ $env:TF_NUM_INTEROP_THREADS = '2'
   --ExecutePreprocessor.timeout=1200 3014_neural_networks.ipynb
 ```
 
-## Complete Q11, T11 and G16
+## Final comparison
 
-1. Export `results/task1_test_results.csv` from Hamza's final test evaluation. Use the header `model,test_accuracy,test_macro_f1,villain_recall` and exactly one full-precision row for each of `Baseline`, `Decision Tree` and `KNN`.
-2. Save `results/task1_test_provenance.json` with the independently recorded `test_sha256`, `test_row_count`, `test_class_support` and `target_encoding` from Task 1. The expected values are one of the two test digests above, `225`, `{"0": 137, "1": 88}` and `{"0": "Hero", "1": "Villain"}`. Include a full `source_commit` or a traceable `provenance_reference`.
-3. Start a fresh notebook kernel and run the four code cells tagged `task3-final-comparison` in order, starting at **Final model comparison**. They read the two tasks' saved results, check the test provenance, answer Q11, render T11 and write `figures/G16_final_comparison.png`. Save the updated outputs. This section runs independently of the network training and test-evaluation cells.
+The Task 1 exports are byte-for-byte copies from `0d1efaff55d7dcf1a8cceecd81b6fa5cc53cf632`, verified on the fetched `origin/main`. Both manifests use `e0b3bf7f0c0e5804b666e23e40823e8861ed5f62` in `source_commit` for the underlying data revision. [Task 1 results](results/task1_test_results.csv) · [Task 1 provenance](results/task1_test_provenance.json) · [Task 3 results](results/task3_test_results.csv) · [Task 3 provenance](results/task3_test_provenance.json)
 
-The ranking chooses among models within strictly less than 0.01 of the highest remaining test Macro-F1 at each rank. It prefers higher Villain recall, then higher Macro-F1, then the fixed order Baseline, Decision Tree, KNN, Network A, Network B. This resolves overlapping near ties. A model beats the baseline only with strictly higher Macro-F1.
+Both runs recorded the same SHA-256 of the exact cleaned CSV bytes (Windows CRLF) and 225 rows with 137 Heroes and 88 Villains. The tracked holdout blob is identical at both result revisions. Both runs used the shared Clean Set B preparation, including name deduplication, blanks and zero scores treated as missing, the three-missing-score cutoff and Good/Bad filtering. The model notebooks confirm the same six ability features and Good = Hero (0), Bad = Villain (1). Each run fitted its preprocessing on its training data and used the cleaned official holdout for final scoring after model selection or early stopping. Accuracy is the fraction correct, Macro-F1 averages the two class F1 scores, and Villain recall is the fraction of actual Villains correctly predicted.
+
+### T11 · Final ranking
+
+| Rank | Model | Test accuracy | Test Macro-F1 | Villain recall | Beats baseline? |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 1 | KNN | 0.5955555555555555 | 0.5008654103995515 | 0.20454545454545456 | yes |
+| 2 | Network B | 0.6044444444444445 | 0.4612445855417149 | 0.11363636363636363 | yes |
+| 3 | Network A | 0.6088888888888889 | 0.4421906693711968 | 0.07954545454545454 | yes |
+| 4 | Decision Tree | 0.56 | 0.4080363549390098 | 0.06818181818181818 | yes |
+| 5 | Baseline | 0.6088888888888889 | 0.3784530386740331 | 0.0 | no |
+
+KNN ranks first with the highest test Macro-F1. At each rank, the notebook considers models strictly less than 0.01 from the highest remaining Macro-F1 and prefers higher Villain recall, then higher Macro-F1, then the fixed order Baseline, Decision Tree, KNN, Network A, Network B. This defines how overlapping near ties would be handled. The smallest gap in these results was 0.0190539161705181, so the tie-break was unused. A model beats the baseline only with strictly higher Macro-F1. T11 is embedded at three decimal places, with the full-precision ranking saved in [task3_final_ranking.csv](results/task3_final_ranking.csv).
+
+### G16 and Q11
+
+G16 is embedded and exported with the prescribed model colours, hatching for Macro-F1 and a 0–1 scale. KNN leads on Macro-F1, while the Baseline and Network A share the highest accuracy. [G16 PNG](figures/G16_final_comparison.png)
+
+Q11 is answered in the notebook. Network A and Network B beat Decision Tree by 0.034154 and 0.053208 Macro-F1, respectively. They trail KNN by 0.058675 and 0.039621. Decision Tree and KNN fit on all 916 cleaned training rows. The networks fit on 732 rows (the 80% training portion) and used the other 184 for validation.
+
+### Files and verification
+
+- Updated `3014_neural_networks.ipynb` and this handover. Added the T11 CSV and G16 PNG. The two unchanged Task 1 exports are already tracked on `origin/main`.
+- Only the four tagged code cells ran, using the existing IPython environment. The notebook passed schema validation and those cells produced no errors. All five ranked rows match the saved source scores, the baseline flags use the strict Macro-F1 comparison, and all ten G16 bar heights match T11. The exported chart was checked visually.
+- The original cells and outputs outside the comparison section, Task 3 result exports and G12–G15 match the existing Task 3 commit. Q9's improvement, Q10's best epochs (148 and 72) and loss divergence, and Q12's feature and class-imbalance limitations remain consistent. Model training and tuning were skipped.
 
 ## Integrate into the team notebook
 
 1. Keep the order **Data Preparation → Task 1 → Task 2 → Task 3 → Final ranking**.
 2. Move Task 3's imports, data, fit, evaluation and reporting cells into the Task 3 section. Place Q12 with the Task 3 answers.
-3. Move the cells tagged `task3-final-comparison` together into the final ranking section. They contain Q11 and verify that both tasks used the same official test rows. Keep paths relative to the clone root.
-4. Carry over G12–G15 and the saved Task 3 exports. Check the numbering, figures and outputs after integration.
+3. Move the cells tagged `task3-final-comparison` together into the final ranking section. Run the four tagged code cells in order from the repository root to refresh Q11, T11 and G16 from the saved exports.
+4. Carry over G12–G16, both tasks’ comparison exports and the ranking CSV. Add Q11 and the final comparison to the report, then verify the merged notebook, report and submission package.
 
 ## Figure and result files
 
