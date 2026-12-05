@@ -1,0 +1,60 @@
+{
+  "source_commit": "e0b3bf7f0c0e5804b666e23e40823e8861ed5f62",
+  "produced_by": "3014_neural_networks.ipynb (24I-3014)",
+  "train_path": "data/clean/clean_set_B_train.csv",
+  "train_sha256": "8e7d473ba8844c4f69e23e5bfffaab28cc7c0cf89538be831bbe3c2cc985dc6e",
+  "train_row_count": 916,
+  "fit_row_count": 732,
+  "validation_row_count": 184,
+  "test_path": "data/clean/clean_set_B_test.csv",
+  "test_sha256": "c451234a6df68a212d9205afb4aad96ef57f0411983752a774b7f2f4cd2de28a",
+  "test_row_count": 225,
+  "test_class_support": {
+    "0": 137,
+    "1": 88
+  },
+  "target_encoding": {
+    "0": "Hero",
+    "1": "Villain"
+  },
+  "features": [
+    "intelligence_score",
+    "strength_score",
+    "speed_score",
+    "durability_score",
+    "power_score",
+    "combat_score"
+  ],
+  "versions": {
+    "Python": "3.13.15",
+    "tensorflow": "2.21.0",
+    "keras": "3.16.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "jupyter": "1.1.1",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "training": {
+    "Network A": {
+      "epochs_executed": 163,
+      "best_epoch": 148,
+      "min_validation_loss": 0.6209911108016968,
+      "early_stopping_triggered": true
+    },
+    "Network B": {
+      "epochs_executed": 87,
+      "best_epoch": 72,
+      "min_validation_loss": 0.6316272020339966,
+      "early_stopping_triggered": true
+    }
+  },
+  "test_sha256_by_line_ending": {
+    "LF": "799bf216120b780474f17df4a9ee883a92a7839be4fb6f6983ce68fd99ad320b",
+    "CRLF": "c451234a6df68a212d9205afb4aad96ef57f0411983752a774b7f2f4cd2de28a"
+  }
+}
