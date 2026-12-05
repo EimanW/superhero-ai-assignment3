@@ -1,5 +1,7 @@
 # Member 3014 handover
 
+**Run recorded here:** the standalone Task 3 run at commit `05443ca`. The final team run is in `superhero_project.ipynb` and `superhero_report.html`. The shared Task 3 exports and plots reflect the team run. Network B scored 0.497781 macro-F1 in that run, and KNN ranked first on the Villain-recall tie-break.
+
 Huzaima (24I-3014) completed Task 3 in [3014_neural_networks.ipynb](3014_neural_networks.ipynb). The executed notebook contains G12–G16, T9–T11 and Q9–Q12. The final comparison uses Hamza's verified Task 1 exports and the saved Task 3 scores. Codex assisted with implementation, execution and verification.
 
 ## Repository and data
