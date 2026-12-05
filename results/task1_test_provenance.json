@@ -1,0 +1,37 @@
+{
+  "test_csv_path": "data/clean/clean_set_B_test.csv",
+  "test_csv_sha256": "c451234a6df68a212d9205afb4aad96ef57f0411983752a774b7f2f4cd2de28a",
+  "test_row_count": 225,
+  "class_support": {
+    "hero_0": 137,
+    "villain_1": 88
+  },
+  "source_commit": "e0b3bf7f0c0e5804b666e23e40823e8861ed5f62",
+  "random_state": 42,
+  "models": {
+    "Baseline": {
+      "test_accuracy": 0.6088888888888889,
+      "test_macro_f1": 0.3784530386740331,
+      "villain_recall": 0.0,
+      "best_hyperparameters": {}
+    },
+    "Decision Tree": {
+      "test_accuracy": 0.56,
+      "test_macro_f1": 0.4080363549390098,
+      "villain_recall": 0.06818181818181818,
+      "best_hyperparameters": {
+        "max_depth": 5,
+        "min_samples_leaf": 10
+      }
+    },
+    "KNN": {
+      "test_accuracy": 0.5955555555555555,
+      "test_macro_f1": 0.5008654103995515,
+      "villain_recall": 0.20454545454545456,
+      "best_hyperparameters": {
+        "n_neighbors": 9,
+        "weights": "uniform"
+      }
+    }
+  }
+}
